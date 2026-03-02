@@ -1,0 +1,14 @@
+# Author: Karen Tang
+# Date: 3/01/26
+# FileName: biba_uog_tangk.py
+# Purpose: Biba UOG!
+
+for number in range(1, 101):
+    if number % 3 == 0 and number % 5 == 0:
+        print("BIBA UOG!")
+    elif number % 3 == 0:
+        print("BIBA!")
+    elif number % 5 == 0:
+        print("UOG!")
+    else:
+        print(number)

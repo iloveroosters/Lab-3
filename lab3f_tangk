@@ -1,0 +1,61 @@
+# Author: Karen Tang
+# Date: 3/01/26
+# FileName: game_of_chance_tangk.py
+# Purpose: Dice Multiplier Game
+
+import random
+
+points = 0
+turn = 0
+WINNING_SCORE = 1000   # Change to 100 for debugging if needed
+
+while points < WINNING_SCORE:
+    turn += 1
+    turn_points = 1   # start at 1 so multiplication works
+    first_roll = True
+    
+    print(f"\nTurn {turn} | Points: {points}")
+    
+    while True:
+        if first_roll:
+            print("Current Turn Points: 0")
+        else:
+            print("Current Turn Points:", turn_points)
+        
+        choice = input("Roll again? (y / n): ").lower()
+        
+        # input validation
+        if choice != "y" and choice != "n":
+            print("Invalid input. Please enter y or n.")
+            continue
+        
+        if choice == "n":
+            if first_roll:
+                turn_points = 0
+            print("You held!")
+            points += turn_points
+            print(f"Turn has ended. You gained {turn_points} points!")
+            print(" ==================== ")
+            break
+        
+        roll = random.randint(1, 6)
+        
+        if roll == 4:
+            print("You rolled a 4!")
+            turn_points = 0
+            print("Turn has ended. You gained 0 points!")
+            print(" ==================== ")
+            break
+        
+        print("You rolled a", roll)
+        
+        if first_roll:
+            turn_points = roll
+            first_roll = False
+        else:
+            turn_points *= roll
+
+# game finished
+print("\nYou got it!! You got over 1000 points!")
+print("Points:", points)
+print("Total Turns:", turn)

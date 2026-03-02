@@ -1,0 +1,41 @@
+# Author: Karen Tang
+# Date: 3/01/26
+# FileName: grade_calculator_tangk.py
+# Purpose: Grade Calculator
+
+print("Hello user, lets calculate your course grade:")
+
+tests = float(input("What is your test average?: "))
+quizzes = float(input("What is your quizzes average?: "))
+assignments = float(input("What is your assignments/labs average?: "))
+projects = float(input("What is your project average?: "))
+final_exam = float(input("What is your final exam score?: "))
+
+# Calculate weighted grade
+grade = (tests * 0.21 +
+         quizzes * 0.09 +
+         assignments * 0.25 +
+         projects * 0.25 +
+         final_exam * 0.20)
+
+# Determine letter grade
+if grade >= 95:
+    letter = "A+"
+elif grade >= 90:
+    letter = "A"
+elif grade >= 85:
+    letter = "B+"
+elif grade >= 80:
+    letter = "B"
+elif grade >= 75:
+    letter = "C+"
+elif grade >= 70:
+    letter = "C"
+elif grade >= 65:
+    letter = "D+"
+elif grade >= 60:
+    letter = "D"
+else:
+    letter = "F"
+
+print("Your grade is:", grade, "%.", "That is an", letter)

@@ -1,0 +1,24 @@
+# Author: Karen Tang
+# Date: 3/01/26
+# FileName: estimating_e_tangk.py
+# Purpose: Approximating the Value of e
+
+import math
+
+print("Hello user, we are going to approximate the value of e")
+
+iterations = int(input("How many iterations will there be: "))
+power = float(input("What is your power of e: "))
+
+estimate = 0
+
+for n in range(iterations):
+    estimate += (power ** n) / math.factorial(n)
+
+actual = math.e ** power
+error = actual - estimate
+
+print("\n== Results ==")
+print("Estimated e:", estimate)
+print("Actual value", actual)
+print("Error:", error)

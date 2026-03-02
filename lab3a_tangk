@@ -1,0 +1,15 @@
+# Author: Karen Tang
+# Date: 3/01/26
+# FileName: create_pyramid_tangk.py
+# Purpose: Creating a Pyramid
+
+print("Hello user, lets create a pyramid!")
+
+rows = int(input("How many rows will this pyramid have (blocks tall): "))
+
+for i in range(1, rows + 1):
+    spaces = rows - i
+    bricks = i
+    print(" " * spaces + "🧱" * bricks)
+
+print("Amazing Pyramid!")
